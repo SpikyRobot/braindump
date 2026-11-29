@@ -1,5 +1,6 @@
 import java.io.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 
 public class BrainDump {
@@ -57,6 +58,33 @@ public class BrainDump {
 
     public static String getHelp() {
         return "choose commands (add, list, done) in order to commence";
+    }
+
+    public static ArrayList<Task> loadTasks() {
+        if (new File("tasks.csv").exists() == false) {
+            return new ArrayList<Task>();
+        } else {
+            String line;
+            ArrayList<Task> tasks = new ArrayList<>();
+            try (BufferedReader reader = new BufferedReader(new FileReader("tasks.csv"))) {
+                while ((line = reader.readLine()) != null) {
+                    String[] parts = line.split(",");
+                    int id = Integer.parseInt(parts[0]);
+                    String text = parts[1];
+                    LocalDate dateAdded = LocalDate.parse(parts[2]);
+                    boolean done = Boolean.parseBoolean(parts[3]);
+                    Task t = new Task(id, text, dateAdded, done);
+                    tasks.add(t);
+                }
+            } catch (IOException e) {
+                IO.println(e.getMessage());
+            }
+
+            return tasks;
+            
+                
+        }
+
     }
 
 
