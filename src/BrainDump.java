@@ -21,12 +21,14 @@ public class BrainDump {
                 } else {
 
                     int count = 0;
-                    try (BufferedReader reader = new BufferedReader(new FileReader("tasks.csv"))) {
-                        while (reader.readLine() != null) {
-                            count++;
+                    if (new File("tasks.csv").exists()) {
+                        try (BufferedReader reader = new BufferedReader(new FileReader("tasks.csv"))) {
+                            while (reader.readLine() != null) {
+                                count++;
+                            }
+                        } catch (IOException e) {
+                            IO.println(e.getMessage());
                         }
-                    } catch (IOException e) {
-                        IO.println(e.getMessage());
                     }
 
                     String result = args[1].replace(",", " ");
@@ -140,14 +142,35 @@ public class BrainDump {
 
         
         ArrayList<Task> tasks = loadTasks();
+        int id;
+        try {
+            id = Integer.parseInt(idText);
+        } catch (NumberFormatException e) {
+            IO.println("Invalid id");
+            return;
+        }     
+        boolean found = false;
         for (Task t : tasks) {
-            if (t.getId() == Integer.parseInt(idText)) {
-                t.markDone();
+            
+            if (t.getId() == id) {
+                found = true;
+                if (t.getDone() == false) {
+                    t.markDone();  
+                    IO.println("Marked task " + idText + " as done");
+                } else {
+                    IO.println("task " + idText + " is already done");
+                    return;
+                }
             }
         }
+        if (found == false) {
+            IO.println("task not found");
+            return;
+        }
+       
 
         saveTasks(tasks);
-        IO.println("Marked task " + idText + " as done");
+        
         
 
 
