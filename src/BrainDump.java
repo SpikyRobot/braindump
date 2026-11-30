@@ -54,7 +54,9 @@ public class BrainDump {
                 } else {
                     doneTask(args[1]);
                 }
-                
+                break;
+            case "stats":
+                showStats();
                 break;
             default:
                 IO.println(getHelp());
@@ -65,7 +67,7 @@ public class BrainDump {
     }
 
     public static String getHelp() {
-        return "choose commands (add, list, done) in order to commence";
+        return "choose commands (add, list, done, stats) in order to commence";
     }
 
     public static ArrayList<Task> loadTasks() {
@@ -125,6 +127,40 @@ public class BrainDump {
         }
 
     }
+
+
+
+    public static void showStats() {
+        ArrayList<Task> tasks = loadTasks();
+        int openCount = 0;
+        int doneCount = 0;
+
+        for (Task t : tasks) {
+            if (t.getDone() == false) {
+                openCount++;
+            } else {
+                doneCount++;
+            }
+        }
+
+        IO.println("Open tasks: " + openCount);
+        IO.println("Completed tasks: " + doneCount);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static void saveTasks(ArrayList<Task> tasks) {
         try (PrintWriter pr = new PrintWriter(new FileWriter("tasks.csv"))) {
