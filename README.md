@@ -15,9 +15,6 @@ I'm constantly facing the problem of having too many open loops in my head, incl
 
 ![System diagram](docs/BrainDump.drawio.png)
 
-The stats command was added after this diagram was created.
-
-
 ## Roadmap
 
 - [x] Add tasks
