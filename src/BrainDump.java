@@ -21,6 +21,7 @@ public class BrainDump {
                 } else {
 
                     int count = 0;
+                    // on the first time running this, there isn't a file so skip counting. the first id stays 1 and no errors get printed
                     if (new File("tasks.csv").exists()) {
                         try (BufferedReader reader = new BufferedReader(new FileReader("tasks.csv"))) {
                             while (reader.readLine() != null) {
@@ -30,11 +31,12 @@ public class BrainDump {
                             IO.println(e.getMessage());
                         }
                     }
-
+                    // commas would've broken the csv file format, since loadTasks splits every line on commas
                     String result = args[1].replace(",", " ");
                     String line = (count + 1) + "," + result + "," + LocalDate.now() + "," + false;
 
                     try {
+                        // true means appending the file, so a new task gets added without erasing the entire file
                         PrintWriter out = new PrintWriter(new FileWriter("tasks.csv", true));
                         out.println(line);
                         out.close();
@@ -71,6 +73,7 @@ public class BrainDump {
     }
 
     public static ArrayList<Task> loadTasks() {
+        // A missing file just means that there aren't any tasks yet, so an empty list is returned instead of crashing
         if (new File("tasks.csv").exists() == false) {
             return new ArrayList<Task>();
         } else {
@@ -91,12 +94,8 @@ public class BrainDump {
             }
 
             return tasks;
-            
-                
+                   
         }
-
-    
-
     }
 
     public static void listTasks() {
@@ -105,10 +104,8 @@ public class BrainDump {
         int count = 0;
         for (Task t : tasks) {
             if (t.getDone() == false) {
-                count++;
-                
+                count++;    
             }
-            
         }
 
         if (count == 0) {
@@ -128,8 +125,6 @@ public class BrainDump {
 
     }
 
-
-
     public static void showStats() {
         ArrayList<Task> tasks = loadTasks();
         int openCount = 0;
@@ -148,21 +143,8 @@ public class BrainDump {
 
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     public static void saveTasks(ArrayList<Task> tasks) {
+        // there isn't an append flag here, so the entire file from the list gets changed to have updated tasks (ex. task is done)
         try (PrintWriter pr = new PrintWriter(new FileWriter("tasks.csv"))) {
             
             for (Task t : tasks) {
@@ -175,8 +157,6 @@ public class BrainDump {
     }
 
     public static void doneTask(String idText) {
-
-        
         ArrayList<Task> tasks = loadTasks();
         int id;
         try {
@@ -185,6 +165,7 @@ public class BrainDump {
             IO.println("Invalid id");
             return;
         }     
+        // skips saving when nothing has changed (ex. id not found or task already done)
         boolean found = false;
         for (Task t : tasks) {
             
@@ -203,14 +184,8 @@ public class BrainDump {
             IO.println("task not found");
             return;
         }
-       
-
+    
         saveTasks(tasks);
-        
-        
-
 
     }
-
-
 }
