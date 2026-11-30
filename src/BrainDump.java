@@ -46,7 +46,13 @@ public class BrainDump {
                 listTasks();
                 break;
             case "done":
-                IO.println("done selected");
+                if (args.length == 1) {
+                    IO.println("missing task id");
+                    return;
+                } else {
+                    doneTask(args[1]);
+                }
+                
                 break;
             default:
                 IO.println(getHelp());
@@ -99,7 +105,6 @@ public class BrainDump {
                 
             }
             
-
         }
 
         if (count == 0) {
@@ -115,8 +120,35 @@ public class BrainDump {
                 IO.println(t.getId() + ": " + t.getText() + " (" + t.getDateAdded() + ")");
             }
             
-
         }
+
+    }
+
+    public static void saveTasks(ArrayList<Task> tasks) {
+        try (PrintWriter pr = new PrintWriter(new FileWriter("tasks.csv"))) {
+            
+            for (Task t : tasks) {
+                String line = t.getId() + "," + t.getText() + "," + t.getDateAdded() + "," + t.getDone();
+                pr.println(line);
+            }
+        } catch (IOException e) {
+            IO.println(e.getMessage());
+        }
+    }
+
+    public static void doneTask(String idText) {
+
+        
+        ArrayList<Task> tasks = loadTasks();
+        for (Task t : tasks) {
+            if (t.getId() == Integer.parseInt(idText)) {
+                t.markDone();
+            }
+        }
+
+        saveTasks(tasks);
+        IO.println("Marked task " + idText + " as done");
+        
 
 
     }
