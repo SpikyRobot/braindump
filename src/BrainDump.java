@@ -43,7 +43,7 @@ public class BrainDump {
                 }
                 break;
             case "list":
-                IO.println("list selected");
+                listTasks();
                 break;
             case "done":
                 IO.println("done selected");
@@ -84,6 +84,40 @@ public class BrainDump {
             
                 
         }
+
+    
+
+    }
+
+    public static void listTasks() {
+
+        ArrayList<Task> tasks = loadTasks();
+        int count = 0;
+        for (Task t : tasks) {
+            if (t.getDone() == false) {
+                count++;
+                
+            }
+            
+
+        }
+
+        if (count == 0) {
+            IO.println("No open tasks");
+            return;
+        }
+
+        IO.println("Open tasks: " + count);
+
+        for (Task t : tasks) {
+           
+            if (t.getDone() == false) {
+                IO.println(t.getId() + ": " + t.getText() + " (" + t.getDateAdded() + ")");
+            }
+            
+
+        }
+
 
     }
 
